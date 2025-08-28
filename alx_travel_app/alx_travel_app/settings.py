@@ -141,3 +141,10 @@ CORS_ALLOW_ALL_ORIGINS = True
 
 CHAPA_SECRET_KEY = config("CHAPA_SECRET_KEY")
 CHAPA_BASE_URL = config("CHAPA_BASE_URL", default="https://api.chapa.co/v1")
+
+CELERY_BROKER_URL = "amqp://localhost"
+CELERY_RESULT_BACKEND = "rpc://"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+

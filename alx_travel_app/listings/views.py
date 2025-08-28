@@ -18,7 +18,18 @@ class ListingViewSet(viewsets.ModelViewSet):
 
 class BookingViewSet(viewsets.ModelViewSet):
     queryset = Booking.objects.all()
-    serializer_class = BookingSerializer 
+    serializer_class = BookingSerializer
+
+    
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        booking = serializer.save(user=request.user)
+
+        # Trigger Celery task
+        send_booking_email.delay(request.user.email, booking.id)
+
+        return Response(serializer.data, status=status.HTTP_201_CREATED) 
 
 
 
